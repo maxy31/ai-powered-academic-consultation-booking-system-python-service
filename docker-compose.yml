@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  ocr:
+    build:
+      context: ./ocr
+    container_name: booking_ocr
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+
+  scoring:
+    build:
+      context: ./ml
+      args:
+        TRAIN: "1"   # 需要自动训练改 "1"
+    container_name: booking_scoring
+    restart: unless-stopped
+    depends_on:
+      - ocr
+    ports:
+      - "8001:8001"

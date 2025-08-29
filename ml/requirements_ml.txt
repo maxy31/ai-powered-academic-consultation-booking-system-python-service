@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+scikit-learn
+pandas
+joblib
+sqlalchemy
+mysql-connector-python
+python-dateutil
